@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>SMC Structure Mapping</title>
+<link rel="stylesheet" href="engine/fonts.css" />
+<link rel="stylesheet" href="engine/kit.css" />
+<link rel="stylesheet" href="assets/series.css" />
+<script src="engine/vendor/gsap.min.js"></script>
+<style>
+.slab{border-radius:12px;background:linear-gradient(180deg,rgba(255,120,170,.55),rgba(255,77,141,.22));border:1.5px solid rgba(255,160,200,.6);box-shadow:0 0 50px rgba(255,77,141,.45)}
+.lvl{position:absolute;border-top:3px dashed rgba(255,255,255,.55);transform-origin:0 50%}
+.mp{position:absolute;height:54px;font-size:27px;padding:0 18px}
+</style>
+</head>
+<body>
+<div id="film" data-film data-duration="55" data-fps="30" data-width="1080" data-height="1920" data-audio="assets/mix.wav">
+  <div id="plate" class="layer" style="opacity:0"></div>
+  <div id="glowW" class="layer glow"></div>
+  <div id="glowG" class="layer glow"></div>
+  <div id="glowR" class="layer glow"></div>
+  <div id="glowP" class="layer glow"></div>
+
+  <!-- S1 | 0–9.05 | three concepts: BOS · CHoCH · IDM → structure mapping -->
+  <div id="s1" class="layer" data-in="0" data-out="9.1">
+    <div class="abs" style="left:0;right:0;top:620px;display:flex;justify-content:center;gap:26px">
+      <div id="k1" class="pill t" style="position:relative;height:96px;font-size:44px;padding:0 40px;border-color:rgba(255,255,255,.4)">BOS</div>
+      <div id="k2" class="pill t" style="position:relative;height:96px;font-size:44px;padding:0 40px;border-color:rgba(43,217,74,.7)">CHoCH</div>
+      <div id="k3" class="pill t" style="position:relative;height:96px;font-size:44px;padding:0 40px;border-color:rgba(255,77,141,.7)">IDM</div>
+    </div>
+    <div id="sm1" class="abs t big endl" style="top:860px;font-size:150px;color:var(--white);text-shadow:0 0 44px rgba(255,255,255,.3)">STRUCTURE</div>
+    <div id="sm2" class="abs t big endl" style="top:1000px;font-size:150px;color:var(--green);text-shadow:0 0 50px rgba(43,217,74,.6)">MAPPING</div>
+  </div>
+
+  <!-- MAP | 9.05–55 (hidden during the two chart moments) | the structure map builds itself -->
+  <div id="map" class="layer" data-in="9.0" data-out="51.85">
+    <div id="hr" class="abs pill t" style="left:0;right:0;margin:auto;width:max-content;top:380px"><i style="background:#fff;box-shadow:0 0 16px 5px rgba(255,255,255,.7)"></i>1 Hour chart</div>
+    <div id="card" class="abs card" style="left:60px;top:470px;width:960px;height:960px"><div class="grid"></div>
+      <div id="zone" class="abs" style="left:40px;top:830px;width:880px;height:70px;border-radius:14px;background:rgba(255,36,67,.16);border:2px dashed rgba(255,36,67,.7);opacity:0"></div>
+      <div id="lq" class="lvl" style="left:110px;top:200px;width:300px"></div>
+      <div id="ch" class="lvl" style="left:180px;top:420px;width:300px;border-color:rgba(43,217,74,.8)"></div>
+      <div id="bs" class="lvl" style="left:300px;top:540px;width:360px"></div>
+      <div id="ob1" class="abs slab" style="left:390px;top:305px;width:150px;height:46px"></div>
+      <div id="ob2" class="abs slab" style="left:570px;top:440px;width:130px;height:40px"></div>
+      <div id="ob3" class="abs slab" style="left:740px;top:396px;width:130px;height:40px"></div>
+      <svg id="z" class="abs" style="left:0;top:0" width="960" height="960" viewBox="0 0 960 960"></svg>
+      <svg id="dn" class="abs" style="left:0;top:0;opacity:0" width="960" height="960" viewBox="0 0 960 960">
+        <path d="M900 470 V810 M870 775 L900 815 L930 775" stroke="#FF2443" stroke-width="9" fill="none" stroke-linecap="round" stroke-linejoin="round" style="filter:drop-shadow(0 0 12px rgba(255,36,67,.9))"/></svg>
+      <div id="sw" class="abs" style="left:725px;top:345px;width:110px;height:110px;border-radius:50%;border:4px dashed #fff;opacity:0"></div>
+      <div id="m1" class="abs pill mp t" style="left:150px;top:140px">Liquidity</div>
+      <div id="m2" class="abs pill mp t" style="left:190px;top:440px;border-color:rgba(43,217,74,.8)">Sell CHoCH</div>
+      <div id="m3" class="abs pill mp t" style="left:390px;top:250px">Pull back</div>
+      <div id="m4" class="abs pill mp t" style="left:390px;top:360px;border-color:rgba(255,77,141,.7)">1H order block</div>
+      <div id="m5" class="abs pill mp t" style="left:310px;top:556px">BOS</div>
+      <div id="m6" class="abs pill mp t" style="left:520px;top:490px;border-color:rgba(255,77,141,.7)">First line of defense</div>
+      <div id="m7" class="abs pill mp t" style="left:560px;top:700px;border-color:rgba(43,217,74,.8)">Entry · 1:2 · 1:3</div>
+      <div id="m8" class="abs pill mp t" style="left:740px;top:300px;border-color:rgba(255,77,141,.8)">IDM</div>
+      <div id="m9" class="abs pill mp t" style="left:60px;top:780px;border-color:rgba(255,36,67,.8)">Actual bias · liquidity</div>
+    </div>
+    <div id="sp" class="abs spark"></div>
+  </div>
+
+  <!-- A | 21.8–26.4 | his chart: 1H order block → next BOS target -->
+  <div id="sa" class="layer" data-in="21.75" data-out="26.45">
+    <div class="abs scr" style="left:50px;top:340px;width:980px;height:1040px" data-clear="screen">
+      <img id="imgA" class="scrimg" data-seq="assets/scrA/%05d.jpg" data-first="0" data-count="138" data-seq-fps="30" data-at="21.8" alt=""><div class="scrshade"></div></div>
+    <div id="ta" class="abs pill t" style="left:0;right:0;margin:auto;width:max-content;top:1420px;border-color:rgba(43,217,74,.7)"><i style="background:var(--green);box-shadow:0 0 16px 5px rgba(43,217,74,.8)"></i>Target · next BOS</div>
+  </div>
+
+  <!-- B | 44.8–49.55 | his chart: after IDM, sell from the order block -->
+  <div id="sb" class="layer" data-in="44.75" data-out="49.6">
+    <div class="abs scr" style="left:50px;top:340px;width:980px;height:1040px" data-clear="screen">
+      <img id="imgB" class="scrimg" data-seq="assets/scrB/%05d.jpg" data-first="0" data-count="142" data-seq-fps="30" data-at="44.8" alt=""><div class="scrshade"></div></div>
+    <div id="tb" class="abs t big endl" style="top:1412px;font-size:104px;color:var(--red);text-shadow:0 0 44px rgba(255,36,67,.6)">IDM → SELL</div>
+  </div>
+
+  <div id="fin" class="abs t big endl" style="top:1450px;font-size:96px;color:var(--green);text-shadow:0 0 44px rgba(43,217,74,.6)">CLEAR STRUCTURE MAP</div>
+
+  <!-- END | 51.85–55 -->
+  <div id="se" class="layer" data-in="51.8" data-out="55">
+    <div id="endGlow" class="layer" style="background:radial-gradient(60% 55% at 104% 34%,rgba(43,217,74,.55) 0%,rgba(22,154,49,.2) 40%,transparent 70%)"></div>
+    <div id="e1" class="abs t endl" style="top:820px;font:600 84px var(--sans);letter-spacing:.3em;padding-left:.3em">MAHESH FX</div>
+    <div id="e2" class="abs t endl" style="top:940px;font:400 36px var(--sans);letter-spacing:.18em;color:#cfd2d6">SMC in Kannada</div>
+  </div>
+
+  <div id="caps" class="layer"></div>
+  <div id="vig" class="layer"></div>
+  <div id="noise" class="layer"></div>
+  <div id="dip" class="layer"></div>
+</div>
+<script src="engine/runtime.js"></script>
+<script src="engine/motion-kit.js"></script>
+<script src="assets/words.js"></script>
+<script src="assets/series.js"></script>
+<script>
+document.getElementById("sp").innerHTML = sparkHTML();
+const CAPS = buildCaptions([[50.2, 55]]);
+Film.build((tl) => {
+  const H = Series(tl);
+  H.captions(CAPS);
+  const OX = 60, OY = 470;
+  const seg = (pts, times, opt) => H.drawPath("#z", OX, OY, pts, times, "#sp", opt);
+  const mp = (sel, t) => H.pill(sel, t, { y: 12, scale: .85 });
+  const lv = (sel, t) => tl.fromTo(sel, { scaleX: 0 }, { scaleX: 1, duration: .4, ease: "power2.out" }, t);
+  const cam = (img, t0, t1, a, b) => { const c = (cx, cy, z) => ({ x: 490 - cx * z, y: 520 - cy * z, scale: z });
+    tl.set(img, c(...a), t0); tl.to(img, { ...c(...b), duration: t1 - t0, ease: "sine.inOut" }, t0); };
+
+  // S1 three concepts
+  H.grade("#plate", .7, 0, .01); H.grade("#glowW", .45, 0, .6);
+  H.pill("#k1", 1.1, { y: 30, scale: .7 }); H.pill("#k2", 1.47, { y: 30, scale: .7 }); H.pill("#k3", 6.1, { y: 30, scale: .7 });
+  H.slam("#sm1", 3.84); H.slam("#sm2", 4.26);
+  H.grade("#glowW", .2, 4.26, .3); H.grade("#glowG", .55, 4.26, .3);
+  H.dip(9.07, .12);
+
+  // MAP: 1 hour
+  H.grade("#glowG", 0, 9.07, .01); H.grade("#glowW", .35, 9.07, .3);
+  H.pill("#hr", 9.85, { y: 16, scale: .85 });
+  tl.fromTo("#card", { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: .5, ease: "power3.out" }, 9.15);
+  tl.fromTo("#sp", { opacity: 0 }, { opacity: 1, duration: .15 }, 10.6);
+  // up into the old high, then take the liquidity above it
+  seg([[60, 420], [180, 200], [240, 290], [300, 140]], [[10.7, 11.2, "power2.out"], [11.2, 11.5], [12.5, 13.1, "power2.out"]], { width: 6 });
+  lv("#lq", 12.6); mp("#m1", 13.1);
+  // sell CHoCH: break below the last low
+  seg([[300, 140], [380, 470]], [[15.95, 16.7, "power2.in"]], { color: "#ff6b80", width: 6, glow: "rgba(255,36,67,.85)" });
+  lv("#ch", 16.3); mp("#m2", 16.6);
+  H.grade("#glowW", 0, 16.6, .3); H.grade("#glowR", .45, 16.6, .3);
+  // pull back into the 1H order block, sell
+  seg([[380, 470], [460, 320]], [[18.5, 19.2, "power2.out"]], { width: 6 });
+  mp("#m3", 18.55);
+  tl.fromTo("#ob1", { opacity: 0, scaleX: .4 }, { opacity: 1, scaleX: 1, duration: .4, ease: "power3.out" }, 20.8);
+  mp("#m4", 20.9);
+  // → chart A
+  tl.to("#map", { opacity: 0, duration: .2 }, 21.62);
+  tl.fromTo("#sa .scr", { opacity: 0, scale: .93, y: 40 }, { opacity: 1, scale: 1, y: 0, duration: .45, ease: "power3.out" }, 21.8);
+  cam("#imgA", 21.8, 26.4, [930, 460, 1.35], [955, 445, 1.5]);
+  H.pill("#ta", 24.75, { y: 16, scale: .85 });
+  H.dip(26.42, .12);
+  tl.to("#map", { opacity: 1, duration: .25 }, 26.42);
+  // next BOS: sell into it
+  seg([[460, 320], [560, 590]], [[26.5, 27.0, "power2.in"]], { color: "#ff6b80", width: 6, glow: "rgba(255,36,67,.85)" });
+  lv("#bs", 26.6); mp("#m5", 26.7);
+  // pull back = first line of defense → entry → 1:2 / 1:3
+  seg([[560, 590], [630, 450]], [[27.4, 27.9, "power2.out"]], { width: 6 });
+  tl.fromTo("#ob2", { opacity: 0, scaleX: .4 }, { opacity: 1, scaleX: 1, duration: .4, ease: "power3.out" }, 28.6);
+  mp("#m6", 28.75);
+  seg([[630, 450], [720, 690]], [[30.8, 32.4, "power2.inOut"]], { color: "#ff6b80", width: 6, glow: "rgba(255,36,67,.85)" });
+  mp("#m7", 32.85);
+  // IDM: price goes up again — but the bias is still down to the liquidity
+  H.grade("#glowR", 0, 34.9, .3); H.grade("#glowP", .5, 34.9, .3);
+  seg([[720, 690], [790, 410]], [[34.95, 35.6, "power2.out"]], { width: 6 });
+  mp("#m8", 35.0);
+  tl.fromTo("#zone", { opacity: 0 }, { opacity: 1, duration: .4 }, 38.4);
+  mp("#m9", 38.5);
+  tl.fromTo("#dn", { opacity: 0, y: -30 }, { opacity: 1, y: 0, duration: .45, ease: "power3.out" }, 39.9);
+  tl.fromTo("#sw", { opacity: 0, scale: 1.4 }, { opacity: 1, scale: 1, duration: .35, ease: "power3.out", transformOrigin: "50% 50%" }, 42.25);
+  tl.fromTo("#ob3", { opacity: 0, scaleX: .4 }, { opacity: 1, scaleX: 1, duration: .4, ease: "power3.out" }, 43.6);
+  // → chart B
+  tl.to("#map", { opacity: 0, duration: .2 }, 44.62);
+  tl.fromTo("#sb .scr", { opacity: 0, scale: .93, y: 40 }, { opacity: 1, scale: 1, y: 0, duration: .45, ease: "power3.out" }, 44.8);
+  cam("#imgB", 44.8, 49.5, [1260, 520, 1.35], [1300, 510, 1.5]);
+  H.slam("#tb", 47.25);
+  H.dip(49.57, .12);
+  tl.to("#map", { opacity: 1, duration: .25 }, 49.57);
+  // the last sell into the actual bias liquidity → clear structure map
+  seg([[790, 410], [900, 860]], [[49.65, 50.3, "power2.in"]], { color: "#ff6b80", width: 7, glow: "rgba(255,36,67,.85)" });
+  H.grade("#glowP", 0, 50.2, .3); H.grade("#glowG", .6, 50.2, .3);
+  H.slam("#fin", 50.3);
+  tl.to("#fin", { opacity: 0, duration: .2 }, 51.65);
+  H.dip(51.82, .12);
+
+  // END
+  H.grade("#glowG", 0, 51.82, .01); H.grade("#plate", .35, 51.82, .3);
+  tl.fromTo("#endGlow", { opacity: 0 }, { opacity: 1, duration: 1.2 }, 51.85);
+  tl.fromTo("#e1", { opacity: 0, letterSpacing: ".6em", filter: "blur(12px)" }, { opacity: 1, letterSpacing: ".3em", filter: "blur(0px)", duration: .8, ease: "power3.out" }, 52.0);
+  tl.fromTo("#e2", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: .6, ease: "power3.out" }, 52.4);
+});
+</script>
+</body>
+</html>

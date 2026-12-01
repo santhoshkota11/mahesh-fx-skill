@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>__TITLE__</title>
+<link rel="stylesheet" href="engine/fonts.css" />
+<link rel="stylesheet" href="engine/kit.css" />
+<link rel="stylesheet" href="assets/series.css" />
+<script src="engine/vendor/gsap.min.js"></script>
+<style>
+.slab{border-radius:14px;background:linear-gradient(180deg,rgba(255,120,170,.55),rgba(255,77,141,.22));border:1.5px solid rgba(255,160,200,.6);box-shadow:0 0 50px rgba(255,77,141,.45)}
+.lv{position:absolute;border-top:3px dashed rgba(255,255,255,.6);transform-origin:0 50%}
+</style>
+</head>
+<body>
+<!-- MAHESH FX reel. Copy scene patterns from template/example-*.html and references/CONCEPTS.md.
+     Layer order is fixed: grade glows → scenes → captions → vignette → noise → dip. -->
+<div id="film" data-film data-duration="__DURATION__" data-fps="30" data-width="1080" data-height="1920" data-audio="assets/mix.wav">
+  <div id="plate" class="layer" style="opacity:0"></div>
+  <div id="glowW" class="layer glow"></div>
+  <div id="glowG" class="layer glow"></div>
+  <div id="glowR" class="layer glow"></div>
+  <div id="glowP" class="layer glow"></div>
+
+  <!-- S1 | hook (animation, first frame moves) -->
+  <div id="s1" class="layer" data-in="0" data-out="__S1OUT__">
+  </div>
+
+  <!-- SCREEN example (his chart, cursor/manual camera)
+  <div id="sA" class="layer" data-in="T0-0.05" data-out="T1+0.05">
+    <div class="abs scr" style="left:50px;top:340px;width:980px;height:1040px" data-clear="screen">
+      <img id="imgA" class="scrimg" data-seq="assets/scrA/%05d.jpg" data-first="0" data-count="N" data-seq-fps="30" data-at="T0" alt=""><div class="scrshade"></div></div>
+    <div id="lbA" class="abs t big endl" style="top:1412px;font-size:104px;color:var(--white)">LABEL</div>
+  </div> -->
+
+  <!-- END card (hold ≥ 3 s after the last word) -->
+  <div id="se" class="layer" data-in="__ENDIN__" data-out="__DURATION__">
+    <div id="endGlow" class="layer" style="background:radial-gradient(60% 55% at 104% 34%,rgba(43,217,74,.55) 0%,rgba(22,154,49,.2) 40%,transparent 70%)"></div>
+    <div id="e1" class="abs t endl" style="top:820px;font:600 84px var(--sans);letter-spacing:.3em;padding-left:.3em">MAHESH FX</div>
+    <div id="e2" class="abs t endl" style="top:940px;font:400 36px var(--sans);letter-spacing:.18em;color:#cfd2d6">SMC in Kannada</div>
+  </div>
+
+  <div id="caps" class="layer"></div>
+  <div id="vig" class="layer"></div>
+  <div id="noise" class="layer"></div>
+  <div id="dip" class="layer"></div>
+</div>
+<script src="engine/runtime.js"></script>
+<script src="engine/motion-kit.js"></script>
+<script src="assets/words.js"></script>
+<script src="assets/series.js"></script>
+<script>
+const CAPS = buildCaptions([[__ENDIN__, __DURATION__]]);   // skip windows where a slam/end card shows the same words
+Film.build((tl) => {
+  const H = Series(tl);
+  H.captions(CAPS);
+  const cam = (img, t0, t1, a, b) => { const c = (cx, cy, z) => ({ x: 490 - cx * z, y: 520 - cy * z, scale: z });
+    tl.set(img, c(...a), t0); tl.to(img, { ...c(...b), duration: t1 - t0, ease: "sine.inOut" }, t0); };
+  const scrIn = (sel, t) => tl.fromTo(sel, { opacity: 0, scale: .93, y: 40 }, { opacity: 1, scale: 1, y: 0, duration: .45, ease: "power3.out" }, t);
+
+  // S1 hook
+  H.grade("#plate", .7, 0, .01); H.grade("#glowW", .45, 0, .6);
+
+  // ... scenes: one H.dip(t) between scenes, grade glows follow meaning (G profit/right, R loss/trap, P liquidity/order block)
+
+  // END
+  H.grade("#plate", .35, __ENDIN__, .3);
+  tl.fromTo("#endGlow", { opacity: 0 }, { opacity: 1, duration: 1.2 }, __ENDIN__);
+  tl.fromTo("#e1", { opacity: 0, letterSpacing: ".6em", filter: "blur(12px)" }, { opacity: 1, letterSpacing: ".3em", filter: "blur(0px)", duration: .8, ease: "power3.out" }, __ENDIN__ + .15);
+  tl.fromTo("#e2", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: .6, ease: "power3.out" }, __ENDIN__ + .55);
+});
+</script>
+</body>
+</html>
